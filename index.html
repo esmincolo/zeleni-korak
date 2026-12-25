@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="bs" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d2e22" />
+  <meta name="description" content="Zeleni korak — interaktivna gerila kampanja na tramvajskom stajalištu Univerzitet u Sarajevu. Saznaj kako kampanja radi, koje nagrade te čekaju i zašto je pokrenuta." />
+  <title>Zeleni korak — Tvoj korak. Tvoj impuls.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d2e22'/%3E%3Cpath d='M18 46C18 28 31 16 48 16c0 17-12 30-30 30z' fill='%2334d399'/%3E%3Cpath d='M18 46c8-8 16-14 26-22' stroke='%230d2e22' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --bg-alt: #eaf2ee;
+      --surface: #ffffff;
+      --surface-soft: #f0f6f3;
+      --surface-tint: #e3f3ec;
+      --border: rgba(13, 46, 34, 0.11);
+      --border-strong: rgba(5, 150, 105, 0.36);
+      --text: #0f241c;
+      --text-soft: #2e4a3f;
+      --text-muted: #557065;
+      --emerald-950: #082017;
+      --emerald-900: #0d2e22;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --emerald-300: #6ee7b7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: rgba(180, 83, 9, 0.28);
+      --sky: #0369a1;
+      --sky-bg: #e0f2fe;
+      --shadow-sm: 0 2px 10px rgba(10, 32, 24, 0.05);
+      --shadow-md: 0 12px 32px rgba(10, 32, 24, 0.09);
+      --shadow-lg: 0 24px 60px rgba(7, 25, 18, 0.16);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --header-h: 64px;
+      --max-w: 1120px;
+      --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #08120e;
+      --bg-alt: #0c1914;
+      --surface: #10211b;
+      --surface-soft: #142a22;
+      --surface-tint: rgba(16, 185, 129, 0.14);
+      --border: rgba(110, 231, 183, 0.14);
+      --border-strong: rgba(52, 211, 153, 0.36);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --text-muted: #94aba2;
+      --emerald-700: #34d399;
+      --emerald-600: #10b981;
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --sky: #7dd3fc;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, a {
+      font-family: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 28px);
+    }
+
+    /* === HEADER === */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-h);
+      background: rgba(244, 248, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="dark"] .header {
+      background: rgba(8, 18, 14, 0.86);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #064e3b, #10b981);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .brand-name strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-name span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald-700);
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-desktop a {
+      text-decoration: none;
+      color: var(--text-soft);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-desktop a:hover {
+      background: var(--surface-tint);
+      color: var(--emerald-700);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-tint);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 58;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 12px 16px 18px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 12px;
+      border-radius: 10px;
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--surface-tint);
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #047857, #059669);
+      transform: translateY(-1px);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-tint);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    /* === HERO === */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, #0b261c 0%, #0f3c2c 52%, #13523b 100%);
+      color: #f8fafc;
+      padding: clamp(36px, 7vw, 68px) 0 clamp(120px, 16vw, 175px);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      right: -120px;
+      top: -150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110, 231, 183, 0.26), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(110, 231, 183, 0.34);
+      color: #a7f3d0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22); }
+      50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0.04); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 6.2vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: #6ee7b7;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: #d1fae5;
+      line-height: 1.62;
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-bottom: 26px;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.83rem;
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .hero-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sarajevo Skyline SVG inside Hero */
+    .hero-scene {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: clamp(115px, 16vw, 178px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .tram-move {
+      animation: glideTram 18s linear infinite;
+    }
+
+    @keyframes glideTram {
+      0% { transform: translateX(-220px); }
+      100% { transform: translateX(1700px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tram-move, .live-dot { animation: none; }
+    }
+
+    /* === SECTIONS === */
+    section {
+      padding: clamp(44px, 7vw, 72px) 0;
+    }
+
+    section.alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: clamp(24px, 4vw, 36px);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-700);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .sec-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* === GRIDS & CARDS === */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--surface-tint);
+      color: var(--emerald-700);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-size: 1.3rem;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.91rem;
+      color: var(--text-soft);
+      line-height: 1.58;
+    }
+
+    /* === HONESTY CALLOUT === */
+    .honesty-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--emerald-600);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .honesty-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .honesty-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .honesty-item {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.89rem;
+      color: var(--text-soft);
+    }
+
+    .honesty-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    /* === INTERACTIVE HOW IT WORKS + MINI PLATE === */
+    .how-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.18s ease;
+    }
+
+    .step-row:hover {
+      border-color: var(--border-strong);
+      transform: translateX(3px);
+    }
+
+    .step-row.active {
+      border-color: var(--emerald-500);
+      background: var(--surface-tint);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .step-row.active .step-num {
+      background: var(--emerald-600);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .step-row strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .step-row span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    /* Interactive Mini Phone / Billboard Preview */
+    .preview-card {
+      background: #0d2219;
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 20px;
+      border: 2px solid #1f4737;
+      box-shadow: var(--shadow-lg);
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      margin-bottom: 12px;
+    }
+
+    .preview-screen {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      min-height: 225px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 48%, #047857 100%);
+      transition: filter 0.4s ease;
+    }
+
+    .smog-cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(84, 94, 102, 0.94) 0%, rgba(124, 134, 140, 0.86) 60%, rgba(62, 72, 78, 0.9) 100%);
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .preview-sun {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 45%, #fde047 100%);
+      box-shadow: 0 0 36px rgba(254, 240, 138, 0.85);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .preview-screen-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .preview-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.36);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .preview-screen h4 {
+      font-size: 1.25rem;
+      line-height: 1.22;
+      font-weight: 850;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .preview-screen p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.94);
+      line-height: 1.45;
+    }
+
+    .preview-progress {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+    }
+
+    .prog-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .prog-track {
+      height: 11px;
+      background: rgba(0, 0, 0, 0.38);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #6ee7b7);
+      transition: width 0.28s ease;
+    }
+
+    .plate-controls {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+    }
+
+    .plate-tap {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(110, 231, 183, 0.55);
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .plate-tap:hover {
+      background: linear-gradient(135deg, #047857, #059669);
+    }
+
+    .plate-tap:active {
+      transform: scale(0.96);
+    }
+
+    .plate-mini {
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .plate-mini:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .preview-note {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: #94b8aa;
+      text-align: center;
+    }
+
+    /* === REWARDS SECTION === */
+    .reward-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .chip-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-strong);
+      color: var(--emerald-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .reward-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reward-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .reward-card.selected {
+      border-color: var(--emerald-500);
+      background: var(--surface-tint);
+      box-shadow: var(--shadow-md);
+    }
+
+    .reward-check {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      color: transparent;
+      background: var(--surface);
+    }
+
+    .reward-card.selected .reward-check {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .reward-emoji {
+      font-size: 1.85rem;
+      line-height: 1;
+    }
+
+    .reward-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .reward-card p {
+      font-size: 0.87rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .reward-partner {
+      margin-top: auto;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .reward-cta-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .voucher-result {
+      display: none;
+      margin-top: 16px;
+      background: var(--surface);
+      border: 2px dashed var(--emerald-500);
+      border-radius: var(--radius);
+      padding: 22px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .voucher-result.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .voucher-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      color: var(--emerald-700);
+      margin: 8px 0 12px;
+    }
+
+    .concept-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 10px 14px;
+      border-radius: 11px;
+    }
+
+    /* === STATS / SARAJEVO AIR === */
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      font-weight: 900;
+      color: var(--emerald-700);
+      line-height: 1.08;
+      margin-bottom: 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-card h3 {
+      font-size: 0.98rem;
+      font-weight: 750;
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .insp-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .insp-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .insp-card strong {
+      display: block;
+      font-size: 0.93rem;
+      margin-bottom: 4px;
+    }
+
+    .insp-card span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+      line-height: 1.48;
+    }
+
+    /* === TRUST / PRIVACY / LOCATION === */
+    .trust-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sky-bg);
+      color: var(--sky);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .trust-card.green .trust-icon {
+      background: var(--surface-tint);
+      color: var(--emerald-700);
+    }
+
+    .trust-card h3 {
+      font-size: 0.98rem;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+
+    .trust-card p {
+      font-size: 0.87rem;
+      color: var(--text-soft);
+      line-height: 1.52;
+    }
+
+    .loc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .loc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .loc-box small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--emerald-700);
+      margin-bottom: 4px;
+    }
+
+    .loc-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.38;
+    }
+
+    /* === FAQ ACCORDION === */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+
+    .faq-item.open {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 17px 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .faq-chev {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-chev {
+      transform: rotate(180deg);
+      color: var(--emerald-700);
+      background: var(--surface-tint);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.91rem;
+      color: var(--text-soft);
+      line-height: 1.62;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* === SURVEY BANNER === */
+    .survey-banner {
+      margin-top: 26px;
+      background: linear-gradient(135deg, #0b2d21 0%, #104632 100%);
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: clamp(24px, 4vw, 36px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .survey-banner h3 {
+      font-size: clamp(1.25rem, 2.8vw, 1.6rem);
+      font-weight: 850;
+      margin-bottom: 6px;
+    }
+
+    .survey-banner p {
+      color: #d1fae5;
+      font-size: 0.92rem;
+      max-width: 540px;
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: var(--emerald-950);
+      color: #b7d3c6;
+      padding: 36px 0 32px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(110, 231, 183, 0.14);
+    }
+
+    .footer-brand strong {
+      display: block;
+      color: #ffffff;
+      font-size: 1.05rem;
+      margin-bottom: 3px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      color: #a7f3d0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: #8ab09f;
+    }
+
+    /* === TOAST === */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #064e3b;
+      color: #ecfdf5;
+      border: 1px solid #34d399;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 960px) {
+      .grid-3, .reward-grid, .insp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .how-layout { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+      .loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-desktop { display: none; }
+      .menu-toggle { display: grid; }
+      .grid-3, .grid-2, .reward-grid, .honesty-grid, .insp-grid { grid-template-columns: 1fr; }
+      .loc-grid { grid-template-columns: 1fr 1fr; }
+      .plate-controls { grid-template-columns: 1fr auto auto; }
+      .hero-cta .btn { flex: 1 1 100%; }
+    }
+
+    @media (max-width: 440px) {
+      .loc-grid { grid-template-columns: 1fr; }
+      .plate-controls { grid-template-columns: 1fr; }
+    }
+
+    /* === CROSS-PAGE STATS PILL === */
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      color: var(--emerald-700);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .stats-pill:hover {
+      background: var(--surface);
+    }
+
+    @media (max-width: 440px), (min-width: 721px) and (max-width: 860px) {
+      .stats-pill span.lbl { display: none; }
+      .stats-pill { padding: 0 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#vrh">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+            <path d="M14 50C14 27 30 12 52 12c0 22-15 38-38 38z" fill="#ecfdf5"/>
+            <path d="M14 50c10-10 20-18 32-28" stroke="#064e3b" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-name">
+          <strong>Zeleni korak</strong>
+          <span>#ZeleniKorak</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Glavna navigacija">
+        <a href="#o-kampanji">O kampanji</a>
+        <a href="#kako-radi">Kako radi</a>
+        <a href="#nagrade">Nagrade</a>
+        <a href="#zrak">Zrak u Sarajevu</a>
+        <a href="#privatnost">Sigurnost</a>
+        <a href="#faq">Pitanja</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="stats-pill" href="./vaucer.html?statistika=1" title="Otvori statistiku izbora usluga">
+          <span aria-hidden="true">📊</span><span class="lbl">Statistika</span>
+        </a>
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="Promijeni svijetlu ili tamnu temu" title="Promijeni temu">
+          <span id="theme-glyph">☾</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="btn-menu" type="button" aria-label="Otvori meni" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobilna navigacija">
+    <a href="#o-kampanji">O kampanji</a>
+    <a href="#kako-radi">Kako radi</a>
+    <a href="#nagrade">Nagrade</a>
+    <a href="#zrak">Zrak u Sarajevu</a>
+    <a href="#privatnost">Sigurnost i privatnost</a>
+    <a href="#faq">Česta pitanja</a>
+    <a href="./vaucer.html">Preuzmi vaučer ↗</a>
+    <a href="./vaucer.html?statistika=1">📊 Statistika izbora</a>
+    <a href="./bilbord.html">Simulacija bilborda ↗</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="vrh">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="loc-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Tramvajsko stajalište Univerzitet · Zmaja od Bosne, Sarajevo</span>
+        </div>
+        <h1>Tvoj korak.<br/><span>Tvoj impuls.</span></h1>
+        <p class="hero-lead">
+          Dobro došao/la na stranicu kampanje <strong>„Zeleni korak“</strong>. Čekanje tramvaja pretvaramo u kratku zajedničku igru: koracima po podnoj ploči zajedno razilazimo oblak smoga na ekranu i podsjećamo koliko znači izbor javnog prijevoza.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="./vaucer.html">Preuzmi vaučer ↗</a>
+          <a class="btn btn-light" href="./vaucer.html?statistika=1">📊 Statistika izbora</a>
+          <a class="btn btn-light" href="#kako-radi">Kako funkcioniše?</a>
+        </div>
+        <div class="hero-facts">
+          <span>⏱ 300 koraka po ciklusu</span>
+          <span>🎁 75 nagrada dnevno</span>
+          <span>🛡 Bez kamere i praćenja</span>
+          <span>🗓 Mart · 10 radnih dana (8–16 h)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative Sarajevo Skyline + Gliding Tram -->
+    <svg class="hero-scene" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0,130 Q210,60 440,108 Q700,32 980,98 Q1260,40 1600,105 L1600,220 L0,220 Z" fill="rgba(6, 36, 26, 0.55)"/>
+      <path d="M0,152 Q280,96 560,135 Q880,78 1190,132 Q1420,100 1600,138 L1600,220 L0,220 Z" fill="rgba(5, 29, 21, 0.72)"/>
+      <g fill="#08241a" opacity="0.92">
+        <rect x="40" y="132" width="68" height="88"/>
+        <rect x="118" y="114" width="52" height="106"/>
+        <rect x="180" y="142" width="84" height="78"/>
+        <rect x="290" y="76" width="44" height="144" rx="2"/>
+        <rect x="342" y="84" width="44" height="136" rx="2"/>
+        <rect x="415" y="128" width="90" height="92"/>
+        <rect x="520" y="116" width="62" height="104"/>
+        <rect x="615" y="138" width="120" height="82"/>
+        <rect x="755" y="118" width="58" height="102"/>
+        <path d="M845,220 L845,148 Q878,120 911,148 L911,220 Z"/>
+        <rect x="935" y="130" width="95" height="90"/>
+        <rect x="1048" y="140" width="142" height="80"/>
+        <rect x="1218" y="112" width="68" height="108"/>
+        <rect x="1298" y="128" width="82" height="92"/>
+        <rect x="1396" y="102" width="64" height="118"/>
+        <rect x="1474" y="134" width="108" height="86"/>
+      </g>
+      <!-- Overhead wire -->
+      <line x1="0" y1="158" x2="1600" y2="158" stroke="rgba(167,243,208,0.28)" stroke-width="1.5"/>
+      <!-- Stylized Sarajevo Tram -->
+      <g class="tram-move" transform="translate(0, 166)">
+        <line x1="72" y1="0" x2="88" y2="-8" stroke="#6ee7b7" stroke-width="2"/>
+        <line x1="88" y1="-8" x2="104" y2="0" stroke="#6ee7b7" stroke-width="2"/>
+        <rect x="18" y="2" width="142" height="32" rx="7" fill="#059669"/>
+        <rect x="18" y="2" width="142" height="10" rx="5" fill="#d1fae5" opacity="0.88"/>
+        <rect x="28" y="14" width="22" height="12" rx="2" fill="#06281c"/>
+        <rect x="55" y="14" width="24" height="12" rx="2" fill="#06281c"/>
+        <rect x="84" y="14" width="24" height="12" rx="2" fill="#06281c"/>
+        <rect x="113" y="14" width="24" height="12" rx="2" fill="#06281c"/>
+        <circle cx="152" cy="24" r="3.5" fill="#fef08a"/>
+        <circle cx="42" cy="36" r="4.5" fill="#041911"/>
+        <circle cx="132" cy="36" r="4.5" fill="#041911"/>
+      </g>
+      <!-- Ground line transitioning cleanly into page background -->
+      <rect x="0" y="205" width="1600" height="18" fill="var(--bg)"/>
+    </svg>
+  </div>
+
+  <main>
+    <!-- ==================== O KAMPANJI ==================== -->
+    <section id="o-kampanji">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">O čemu se radi?</span>
+          <h2 class="sec-title">Umjesto još jednog plakata, kratka igra za cijelo stajalište</h2>
+          <p class="sec-desc">
+            Klasične reklame na stajalištima skoro niko više ne primjećuje jer na njih ne možeš uticati. „Zeleni korak“ koristi gerila pristup i senzorsku tehnologiju da obično čekanje tramvaja pretvori u trenutak saradnje.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🤝</div>
+            <h3>Zajednički cilj, bez utrke</h3>
+            <p>
+              Nema pravila „ko prvi skenira“. Kad putnici zajedno dostignu 300 koraka, nagradu dobija svako ko skenira kod dok traje 60 sekundi — bez žurbe i gužve uz tramvajsku prugu.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚡</div>
+            <h3>Mali sistem pametnog grada</h3>
+            <p>
+              Podna ploča, digitalni ekran i web stranica povezani su u mali IoT sistem. Osim same igre, anonimni broj koraka po satu može poslužiti i kao grub pokazatelj opterećenosti stajališta.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎁</div>
+            <h3>Nagrada koja ima smisla</h3>
+            <p>
+              Umjesto bezvrijednih letaka koji završe u kanti, nagrada podržava tvoju svakodnevicu: 1 GB mobilnog interneta, karta za javni prijevoz ili popust na kafu kod lokalnog partnera.
+            </p>
+          </article>
+        </div>
+
+        <!-- TRANSPARENT / NO GREENWASHING CALLOUT -->
+        <div class="honesty-box">
+          <div class="honesty-title">
+            <span aria-hidden="true">✓</span> Iskreno i bez pretjerivanja: šta ova kampanja NE tvrdi
+          </div>
+          <div class="honesty-grid">
+            <div class="honesty-item">
+              <strong>Ploča ne napaja ekran strujom</strong>
+              Jedan korak na komercijalnoj ploči daje oko 3 J energije — čak 1.000 koraka daje tek ~0,83 Wh, što ekran od 100 W potroši za 30 sekundi. Zato naša ploča služi kao <em>senzor</em> koji pokreće animaciju, a ekran radi na gradskoj mreži.
+            </div>
+            <div class="honesty-item">
+              <strong>Tramvaj sam ne rješava smog u Sarajevu</strong>
+              Znamo da večernji rast zagađenja najviše dolazi od grijanja na čvrsta goriva u stambenim naseljima. Kampanja zato ne daje lažna obećanja — naša poruka je jednostavna: izbor javnog prijevoza je doprinos koji svako može dati odmah.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KAKO RADI ==================== -->
+    <section class="alt" id="kako-radi">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Tok iskustva</span>
+          <h2 class="sec-title">Kako kampanja radi u 5 jednostavnih koraka</h2>
+          <p class="sec-desc">
+            Klikni bilo koji korak lijevo ili isprobaj mini-ploču desno da vidiš kako sivi oblak nestaje dok svi zajedno hodamo.
+          </p>
+        </div>
+
+        <div class="how-layout">
+          <div class="steps-list" id="steps-list">
+            <button class="step-row active" type="button" data-step-target="0">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Privlačenje pažnje</strong>
+                <span>Na ekranu iznad stajališta stoji gust sivi oblak preko siluete Sarajeva i kratka poruka: „Stani na ploču i očisti grad.“</span>
+              </div>
+            </button>
+
+            <button class="step-row" type="button" data-step-target="30">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Prvi korak</strong>
+                <span>Čim putnik stane na ploču, oblak se odmah malo razrijedi. Ta trenutna reakcija objašnjava pravila bez posebnog uputstva.</span>
+              </div>
+            </button>
+
+            <button class="step-row" type="button" data-step-target="160">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Zajedničko punjenje</strong>
+                <span>Svaki korak pomjera traku napretka prema pragu od 300 koraka. Pet osoba tempom od jednog koraka svake dvije sekunde napuni ga za oko dvije minute.</span>
+              </div>
+            </button>
+
+            <button class="step-row" type="button" data-step-target="300">
+              <div class="step-num">4</div>
+              <div>
+                <strong>Otključavanje nagrade (60 sekundi)</strong>
+                <span>Na 100% oblak se razilazi i prikazuje se QR kod, uz NFC tačku na stalku ekrana. Kod važi 60 sekundi i mijenja se nakon svakog ciklusa.</span>
+              </div>
+            </button>
+
+            <button class="step-row" type="button" data-step-target="300" data-step5="true">
+              <div class="step-num">5</div>
+              <div>
+                <strong>Izbor nagrade i dijeljenje</strong>
+                <span>Upravo ovdje na ovoj stranici biraš svoju nagradu (jednom dnevno po uređaju) i, ako želiš, podijeliš snimak ili priču uz oznaku <strong>#ZeleniKorak</strong>.</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Interactive Mini Simulation -->
+          <div class="preview-card">
+            <div class="preview-top">
+              <span>● Pregled ekrana na stajalištu</span>
+              <span class="tabular" id="sim-badge">0%</span>
+            </div>
+
+            <div class="preview-screen" id="sim-screen">
+              <div class="preview-sun" id="sim-sun" style="opacity:0;transform:scale(0.8);"></div>
+              <div class="smog-cover" id="sim-smog" style="opacity:0.96;"></div>
+
+              <div class="preview-screen-inner">
+                <span class="preview-badge" id="sim-state">Korak 1 · Čekanje</span>
+                <h4 id="sim-title">Stani na ploču i očisti grad.</h4>
+                <p id="sim-desc">Klikni ispod da isprobaš kako ekran reaguje na svaki korak.</p>
+              </div>
+
+              <div class="preview-progress">
+                <div class="prog-label-row">
+                  <span class="tabular" id="sim-steps-txt">0 / 300 koraka</span>
+                  <span id="sim-time-txt">≈ 2 min u grupi</span>
+                </div>
+                <div class="prog-track">
+                  <div class="prog-fill" id="sim-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="plate-controls">
+              <button class="plate-tap" type="button" id="btn-step-1">👟 Stani na ploču (+1)</button>
+              <button class="plate-mini" type="button" id="btn-step-50">+50</button>
+              <button class="plate-mini" type="button" id="btn-step-reset">↺</button>
+            </div>
+            <p class="preview-note">Interaktivni demo na telefonu — uživo se aktivira običnim korakom po podnoj ploči.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NAGRADE ==================== -->
+    <section id="nagrade">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Tvoja nagrada</span>
+          <h2 class="sec-title">Odaberi nagradu za učešće u ciklusu</h2>
+          <p class="sec-desc">
+            Kada se oblak očisti do 100%, svako ko skenira kod na vrijeme može odabrati jednu od nagrada koje prate poruku pametne i održive gradske mobilnosti.
+          </p>
+        </div>
+
+        <div class="reward-meta-strip">
+          <span class="chip-info">✓ Jednom dnevno po uređaju</span>
+          <span class="chip-info">🎁 Dnevni fond: 75 nagrada (750 ukupno)</span>
+          <span class="chip-info">⏱ Vrijedi 60 s po ciklusu</span>
+        </div>
+
+        <div class="reward-grid" role="radiogroup" aria-label="Izbor nagrade">
+          <button class="reward-card selected" type="button" role="radio" aria-checked="true" data-reward="gb">
+            <span class="reward-check" aria-hidden="true">✓</span>
+            <div class="reward-emoji" aria-hidden="true">📶</div>
+            <h3>1 GB mobilnog interneta</h3>
+            <p>Brza dopuna mobilnog interneta za nastavu, muziku ili dopisivanje dok putuješ gradom.</p>
+            <div class="reward-partner">Klijent (hipotetički): BH Telecom</div>
+          </button>
+
+          <button class="reward-card" type="button" role="radio" aria-checked="false" data-reward="gras">
+            <span class="reward-check" aria-hidden="true">✓</span>
+            <div class="reward-emoji" aria-hidden="true">🚊</div>
+            <h3>Karta za javni prijevoz</h3>
+            <p>Jednokratna karta kao konkretan poticaj da i sljedeći put odabereš tramvaj ili autobus.</p>
+            <div class="reward-partner">Partner (hipotetički): KJKP GRAS</div>
+          </button>
+
+          <button class="reward-card" type="button" role="radio" aria-checked="false" data-reward="kafa">
+            <span class="reward-check" aria-hidden="true">✓</span>
+            <div class="reward-emoji" aria-hidden="true">☕</div>
+            <h3>Popust na kafu</h3>
+            <p>Topla kafa uz mogući popust kod lokalnog partnera u blizini stajališta Univerzitet.</p>
+            <div class="reward-partner">Mogući lokalni partner uz stajalište</div>
+          </button>
+        </div>
+
+        <div class="reward-cta-panel">
+          <div>
+            <strong style="display:block;font-size:0.98rem;">Odabrano: <span id="selected-reward-name" style="color:var(--emerald-700);">1 GB mobilnog interneta</span></strong>
+            <span style="font-size:0.84rem;color:var(--text-muted);">Klikni ispod da vidiš kako izgleda potvrda nagrade (demo prikaz bez unosa ličnih podataka).</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" href="./vaucer.html">Otvori stranicu vaučera ↗</a>
+            <a class="btn btn-outline btn-sm" href="./vaucer.html?statistika=1">📊 Statistika</a>
+            <button class="btn btn-outline btn-sm" type="button" id="btn-claim-demo">Demo pregled ovdje</button>
+            <button class="btn btn-outline btn-sm" type="button" id="btn-share">Podijeli #ZeleniKorak</button>
+          </div>
+        </div>
+
+        <div class="voucher-result" id="voucher-result" aria-live="polite">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;">
+            <div>
+              <span class="chip-info" style="margin-bottom:8px;">✓ Demo potvrda generisana</span>
+              <h3 style="font-size:1.18rem;" id="voucher-title">1 GB mobilnog interneta</h3>
+              <p style="font-size:0.88rem;color:var(--text-soft);margin-top:2px;" id="voucher-sub">
+                Na pravoj kampanji ovdje se prikazuje jednokratni kod koji se aktivira kod partnera (BH Telecom).
+              </p>
+              <div class="voucher-code tabular" id="voucher-code">ZK-DEMO-0000</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn btn-outline btn-sm" type="button" id="btn-copy-code">Kopiraj kod</button>
+                <button class="btn btn-outline btn-sm" type="button" id="btn-copy-tag">Kopiraj #ZeleniKorak</button>
+              </div>
+            </div>
+            <div style="font-size:0.8rem;color:var(--text-muted);max-width:240px;">
+              <strong>Napomena:</strong> Ovo je simulacijski kod za prikaz rada stranice i ne može se iskoristiti u stvarnoj prodaji.
+            </div>
+          </div>
+        </div>
+
+        <p class="concept-note">
+          <strong>Info:</strong> Kampanja „Zeleni korak“ nastala je kao studentski workshop prijedlog na Fakultetu za saobraćaj i komunikacije u Sarajevu. Spomenuti klijent (BH Telecom), partner (KJKP GRAS) i popust na kafu su hipotetički primjeri za potrebe projekta.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== ZRAK U SARAJEVU ==================== -->
+    <section class="alt" id="zrak">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Zašto ova tema?</span>
+          <h2 class="sec-title">Problem koji Sarajlije osjete svake zime</h2>
+          <p class="sec-desc">
+            Zagađenje zraka odabrano je jer nam je svima blisko — ne da bismo širili strah, nego da bismo podsjetili na svakodnevne izbore koji su nam odmah nadohvat ruke.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="stat-card">
+            <div class="stat-num tabular">90%</div>
+            <h3>vremena iznad dnevnih granica</h3>
+            <p>U zimu 2020/2021. dnevne granice zagađenja zraka u Sarajevu bile su prekoračene 90% vremena.</p>
+            <span class="ref-tag">Preliminarni podaci studije Švedske agencije za zaštitu okoliša (Spasić, 2021)</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-num">Grijanje</div>
+            <h3>glavni večernji izvor čestica</h3>
+            <p>Novija mobilna mjerenja pokazuju da večernji rast koncentracije čestica prvenstveno uzrokuje grijanje na čvrsta goriva u stambenim naseljima.</p>
+            <span class="ref-tag">Bauer i sar. (2026), prema Paul Scherrer Institut (2026)</span>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-num">Mart</div>
+            <h3>zašto baš ovaj termin?</h3>
+            <p>Nastava na Fakultetu traje, tema zagađenja je još aktuelna zbog sezone grijanja, a rizik od leda na stajalištu manji je nego usred zime.</p>
+            <span class="ref-tag">Plan provedbe kampanje (8–16 h, 10 radnih dana)</span>
+          </article>
+        </div>
+
+        <h3 style="margin-top:34px;font-size:1.12rem;font-weight:800;">Inspiracija iz svjetskih gradova</h3>
+        <div class="insp-grid">
+          <div class="insp-card">
+            <strong>Piano Stairs (Stockholm, 2009)</strong>
+            <span>Stepenice stanice Odenplan pretvorene u klavirske tipke privukle su 66% više korisnika (podatak iz samog eksperimenta, Academy 4SC).</span>
+          </div>
+          <div class="insp-card">
+            <strong>Social Stairs (2013)</strong>
+            <span>Muzičko stepenište u univerzitetskom prostoru nagrađivalo je saradnju raznovrsnijim zvukom — najbliži uzor zajedničkom punjenju u našoj kampanji (Peeters i sar., 2013).</span>
+          </div>
+          <div class="insp-card">
+            <strong>Pavegen iskustvo (~3 J/korak)</strong>
+            <span>Komercijalne ploče koriste zamajac, magnete i zavojnice — ne piezo elemente (Butterman, 2018). Zato mi piezo koristimo iskreno, samo kao senzor.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SIGURNOST, PRIVATNOST I LOKACIJA ==================== -->
+    <section id="privatnost">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Tvoje povjerenje</span>
+          <h2 class="sec-title">Sigurno na peronu. Čisto prema podacima.</h2>
+          <p class="sec-desc">
+            Kad skeniraš QR kod na ulici, normalno je da se zapitaš ko te gleda i šta se dešava s podacima. Evo jasnih pravila kampanje:
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="trust-card green">
+            <div class="trust-icon" aria-hidden="true">📷</div>
+            <div>
+              <h3>Ekran uopšte nema kameru</h3>
+              <p>Podna ploča ne prepoznaje ljude — bilježi samo pritisak stopala. Tokom same igre ne prikupljaju se nikakvi lični podaci.</p>
+            </div>
+          </article>
+
+          <article class="trust-card">
+            <div class="trust-icon" aria-hidden="true">🔒</div>
+            <div>
+              <h3>Minimum podataka i brisanje</h3>
+              <p>U skladu sa Zakonom o zaštiti ličnih podataka BiH (br. 12/25), traži se samo podatak nužan za dodjelu nagrade i briše nakon realizacije. Eventualno snimanje reakcija za mreže radi se isključivo uz tvoj pristanak.</p>
+            </div>
+          </article>
+
+          <article class="trust-card green">
+            <div class="trust-icon" aria-hidden="true">🦺</div>
+            <div>
+              <h3>Sigurnost uz tramvajsku prugu</h3>
+              <p>Ploča je protuklizna, vodootporna i postavljena u ravni s podlogom, dalje od ivice perona. Broji se običan korak (ne skok). Pri ledu ili jakoj kiši ploča se isključuje, a pri gužvi promoter prekida igru.</p>
+            </div>
+          </article>
+
+          <article class="trust-card">
+            <div class="trust-icon" aria-hidden="true">⚖</div>
+            <div>
+              <h3>Poštovanje zakonskih okvira</h3>
+              <p>Planirani postupak uključuje dozvolu za korištenje javne površine (KS, preferirano uz postojeći ekran) i provjeru uslova za promotivne nagradne igre (FBiH, čl. 17 — besplatno učešće i pravila odobrena unaprijed).</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="loc-grid">
+          <div class="loc-box">
+            <small>Lokacija</small>
+            <strong>Stajalište Univerzitet, ul. Zmaja od Bosne, Sarajevo</strong>
+          </div>
+          <div class="loc-box">
+            <small>Vrijeme rada</small>
+            <strong>10 radnih dana · 08:00 – 16:00 h (mart)</strong>
+          </div>
+          <div class="loc-box">
+            <small>Pristup</small>
+            <strong>Učešće besplatno · QR (60 s) i NFC tačka</strong>
+          </div>
+          <div class="loc-box">
+            <small>Nosilac projekta</small>
+            <strong>UNSA · Fakultet za saobraćaj i komunikacije</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="alt" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Česta pitanja</span>
+          <h2 class="sec-title">Imaš pitanje? Evo brzih odgovora</h2>
+          <p class="sec-desc">Kratko i jasno sve što putnici najčešće pitaju kada vide ploču na stajalištu.</p>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+
+        <!-- Optional Survey CTA (uses existing Google Form from user's index.html) -->
+        <div class="survey-banner">
+          <div>
+            <h3>Želiš podijeliti mišljenje o kampanji?</h3>
+            <p>
+              Naša kratka anonimna anketa (bez imena i e-maila) pomaže studentima da ocijene da li je ideja jasna, korisna i spremna za stvarni pilot u holu Fakulteta i na stajalištu.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdfcN1ITpi1r2M_87HJ7Z-M0ZQC6UtkoBIgmMglP9mbMqjzkw/viewform" target="_blank" rel="noopener noreferrer">
+              Ispuni kratku anketu ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>Zeleni korak</strong>
+          <span>„Tvoj korak. Tvoj impuls.“ · #ZeleniKorak</span>
+        </div>
+        <div class="footer-links">
+          <a href="#o-kampanji">O kampanji</a>
+          <a href="#kako-radi">Kako radi</a>
+          <a href="#nagrade">Nagrade</a>
+          <a href="#faq">Pitanja</a>
+          <a href="./vaucer.html">Vaučer ↗</a>
+          <a href="./vaucer.html?statistika=1">📊 Statistika</a>
+          <a href="./bilbord.html">Simulacija bilborda ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Univerzitet u Sarajevu · Fakultet za saobraćaj i komunikacije · Tehnologijski marketing</span>
+        <a href="#vrh" style="color:#a7f3d0;text-decoration:none;font-weight:700;">Natrag na vrh ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* === THEME TOGGLE === */
+      const THEME_KEY = "zeleni_korak_info_theme_v1";
+      const themeGlyph = document.getElementById("theme-glyph");
+
+      function applyTheme(t, save = true) {
+        document.documentElement.setAttribute("data-theme", t);
+        themeGlyph.textContent = t === "dark" ? "☀" : "☾";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#08120e" : "#0d2e22");
+        if (save) {
+          try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme, false);
+      } catch (_) {}
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      /* === MOBILE MENU === */
+      const btnMenu = document.getElementById("btn-menu");
+      const drawer = document.getElementById("mobile-drawer");
+
+      function closeMenu() {
+        drawer.classList.remove("open");
+        btnMenu.setAttribute("aria-expanded", "false");
+        btnMenu.textContent = "☰";
+      }
+
+      btnMenu.addEventListener("click", () => {
+        const isOpen = drawer.classList.toggle("open");
+        btnMenu.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        btnMenu.textContent = isOpen ? "✕" : "☰";
+      });
+
+      drawer.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", closeMenu);
+      });
+
+      /* === TOAST & COPY === */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch (_) {
+          showToast("Kopiranje nije uspjelo na ovom uređaju.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* === INTERACTIVE 5-STEP & MINI PLATE SIMULATOR === */
+      const GOAL = 300;
+      let simSteps = 0;
+      let forceStep5 = false;
+
+      const simSmog = document.getElementById("sim-smog");
+      const simSun = document.getElementById("sim-sun");
+      const simBadge = document.getElementById("sim-badge");
+      const simState = document.getElementById("sim-state");
+      const simTitle = document.getElementById("sim-title");
+      const simDesc = document.getElementById("sim-desc");
+      const simStepsTxt = document.getElementById("sim-steps-txt");
+      const simTimeTxt = document.getElementById("sim-time-txt");
+      const simFill = document.getElementById("sim-fill");
+      const stepRows = document.querySelectorAll("#steps-list .step-row");
+
+      function renderSim() {
+        const ratio = Math.min(1, simSteps / GOAL);
+        const pct = Math.round(ratio * 100);
+
+        simBadge.textContent = pct + "%";
+        simStepsTxt.textContent = simSteps + " / " + GOAL + " koraka";
+        simFill.style.width = pct + "%";
+        simSmog.style.opacity = String(Math.max(0.03, 0.96 * (1 - ratio)));
+        simSun.style.opacity = String(Math.max(0, (ratio - 0.25) / 0.75));
+        simSun.style.transform = `scale(${0.8 + ratio * 0.25})`;
+
+        let activeIdx = 0;
+        if (simSteps === 0) {
+          activeIdx = 0;
+          simState.textContent = "Korak 1 · Čekanje";
+          simTitle.textContent = "Stani na ploču i očisti grad.";
+          simDesc.textContent = "Klikni ispod da isprobaš kako ekran reaguje na svaki korak.";
+          simTimeTxt.textContent = "≈ 2 min u grupi";
+        } else if (simSteps < 60) {
+          activeIdx = 1;
+          simState.textContent = "Korak 2 · Prvi korak";
+          simTitle.textContent = "Bravo! Oblak se počeo razilaziti.";
+          simDesc.textContent = "Svaki naredni korak pomaže da cijelo stajalište brže dođe do nagrade.";
+          simTimeTxt.textContent = "Još " + (GOAL - simSteps) + " koraka";
+        } else if (simSteps < GOAL) {
+          activeIdx = 2;
+          simState.textContent = "Korak 3 · Zajedničko punjenje";
+          simTitle.textContent = "Još samo " + (GOAL - simSteps) + " koraka!";
+          simDesc.textContent = "Zajedno čistimo nebo iznad Sarajeva — bez utrke i žurbe.";
+          const secLeft = Math.ceil((GOAL - simSteps) / 2.5);
+          simTimeTxt.textContent = secLeft > 60 ? "≈ 2 min (5 osoba)" : "≈ " + secLeft + " s (5 osoba)";
+        } else if (!forceStep5) {
+          activeIdx = 3;
+          simState.textContent = "Korak 4 · 100% očišćeno!";
+          simTitle.textContent = "Hvala! Skeniraj kod za nagradu.";
+          simDesc.textContent = "Kod važi 60 sekundi i mijenja se nakon svakog ciklusa. Nema utrke.";
+          simTimeTxt.textContent = "QR važi 60 s";
+        } else {
+          activeIdx = 4;
+          simState.textContent = "Korak 5 · Preuzimanje";
+          simTitle.textContent = "Izaberi nagradu i #ZeleniKorak";
+          simDesc.textContent = "Odaberi 1 GB, GRAS kartu ili popust na kafu u sekciji ispod.";
+          simTimeTxt.textContent = "1× dnevno / uređaj";
+        }
+
+        stepRows.forEach((btn, idx) => {
+          btn.classList.toggle("active", idx === activeIdx);
+        });
+      }
+
+      stepRows.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          simSteps = Number(btn.dataset.stepTarget) || 0;
+          forceStep5 = btn.dataset.step5 === "true";
+          renderSim();
+        });
+      });
+
+      document.getElementById("btn-step-1").addEventListener("click", () => {
+        forceStep5 = false;
+        if (simSteps < GOAL) simSteps = Math.min(GOAL, simSteps + 1);
+        else simSteps = 1;
+        if (navigator.vibrate) { try { navigator.vibrate(14); } catch (_) {} }
+        renderSim();
+      });
+
+      document.getElementById("btn-step-50").addEventListener("click", () => {
+        forceStep5 = false;
+        simSteps = Math.min(GOAL, simSteps + 50);
+        if (navigator.vibrate) { try { navigator.vibrate(20); } catch (_) {} }
+        renderSim();
+      });
+
+      document.getElementById("btn-step-reset").addEventListener("click", () => {
+        simSteps = 0;
+        forceStep5 = false;
+        renderSim();
+      });
+
+      /* === REWARD SELECTION (DEMO) === */
+      const REWARDS = {
+        gb: {
+          name: "1 GB mobilnog interneta",
+          sub: "Na pravoj kampanji ovdje dobijaš kod za aktivaciju 1 GB mobilnog interneta kod partnera (BH Telecom)."
+        },
+        gras: {
+          name: "Karta za javni prijevoz",
+          sub: "Na pravoj kampanji ovdje dobijaš digitalni kod za kartu javnog prijevoza kod partnera (KJKP GRAS)."
+        },
+        kafa: {
+          name: "Popust na kafu",
+          sub: "Na pravoj kampanji ovdje dobijaš kupon za popust na kafu kod lokalnog partnera uz stajalište Univerzitet."
+        }
+      };
+
+      let selectedReward = "gb";
+      const rewardCards = document.querySelectorAll(".reward-card");
+      const selectedNameEl = document.getElementById("selected-reward-name");
+      const voucherResult = document.getElementById("voucher-result");
+      const voucherTitle = document.getElementById("voucher-title");
+      const voucherSub = document.getElementById("voucher-sub");
+      const voucherCode = document.getElementById("voucher-code");
+
+      rewardCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          selectedReward = card.dataset.reward;
+          rewardCards.forEach((c) => {
+            const active = c === card;
+            c.classList.toggle("selected", active);
+            c.setAttribute("aria-checked", active ? "true" : "false");
+          });
+          selectedNameEl.textContent = REWARDS[selectedReward].name;
+          if (voucherResult.classList.contains("show")) {
+            voucherTitle.textContent = REWARDS[selectedReward].name;
+            voucherSub.textContent = REWARDS[selectedReward].sub;
+          }
+        });
+      });
+
+      function randomDemoCode(prefix) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "";
+        for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return "ZK-DEMO-" + prefix + "-" + out;
+      }
+
+      document.getElementById("btn-claim-demo").addEventListener("click", () => {
+        const r = REWARDS[selectedReward];
+        const prefix = selectedReward === "gb" ? "1GB" : selectedReward === "gras" ? "GRAS" : "KAF";
+        voucherTitle.textContent = r.name;
+        voucherSub.textContent = r.sub;
+        voucherCode.textContent = randomDemoCode(prefix);
+        voucherResult.classList.add("show");
+        voucherResult.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showToast("Demo vaučer je prikazan!");
+      });
+
+      document.getElementById("btn-copy-code").addEventListener("click", () => {
+        copyText(voucherCode.textContent, "Demo kod kopiran!");
+      });
+
+      document.getElementById("btn-copy-tag").addEventListener("click", () => {
+        copyText("#ZeleniKorak", "Hashtag #ZeleniKorak kopiran!");
+      });
+
+      document.getElementById("btn-share").addEventListener("click", () => {
+        const shareData = {
+          title: "Zeleni korak — Tvoj korak. Tvoj impuls.",
+          text: "Zajedno čistimo oblak iznad Sarajeva dok čekamo tramvaj na stajalištu Univerzitet! #ZeleniKorak"
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {});
+        } else {
+          copyText(shareData.text, "Tekst za dijeljenje kopiran!");
+        }
+      });
+
+      /* === FAQ ACCORDION === */
+      const FAQS = [
+        {
+          q: "Da li moji koraci stvarno proizvode struju za ovaj ekran?",
+          a: "Ne — i to otvoreno kažemo. Komercijalna ploča daje oko 3 J po koraku, što znači da 1.000 koraka daje približno 0,83 Wh. Ekran snage 100 W to potroši za svega 30 sekundi. Kod nas ploča ima ulogu senzora koji pokreće animaciju čišćenja oblaka, dok ekran radi na električnoj mreži."
+        },
+        {
+          q: "Moram li biti najbrži/a da bih dobio/la nagradu?",
+          a: "Ne! Pravilo „ko prvi skenira“ je namjerno izbačeno da igra ostane zajednička i sigurna bez gužve uz prugu. Svako ko skenira kod unutar 60 sekundi dobija nagradu, jednom dnevno po uređaju, dok traje dnevni fond od 75 nagrada."
+        },
+        {
+          q: "Moram li skenirati kod ako samo želim stati na ploču?",
+          a: "Uopšte ne moraš. Možeš samo napraviti par koraka dok čekaš tramvaj i pomoći da se oblak očisti za sve ostale. QR kod i NFC tačka su potpuno neobavezni — služe samo za one koji žele preuzeti nagradu."
+        },
+        {
+          q: "Da li ekran snima ljude ili skuplja lične podatke?",
+          a: "Ekran nema kameru i ploča ne prepoznaje osobe — registruje samo pritisak stopala. Za dodjelu nagrade traži se isključivo minimum podataka nužan po Zakonu o zaštiti ličnih podataka BiH (br. 12/25) i briše se nakon dodjele. Kratki snimci reakcija za društvene mreže rade se samo uz izričit pristanak učesnika."
+        },
+        {
+          q: "Šta ako padne jaka kiša, led ili bude velika gužva na stajalištu?",
+          a: "Sigurnost je na prvom mjestu: ploča je protuklizna, vodootporna i postavljena dalje od ivice perona. Pri ledu ili jakoj kiši se isključuje, a promoter zaustavlja igru kad je stajalište previše puno. Zato je kao idealan termin odabran mart umjesto sredine zime."
+        },
+        {
+          q: "Da li je „Zeleni korak“ trenutno aktivan na stajalištu?",
+          a: "Ovo je konceptni prijedlog kampanje studenata Fakulteta za saobraćaj i komunikacije (Univerzitet u Sarajevu) u sklopu workshopa iz predmeta Tehnologijski marketing. BH Telecom i KJKP GRAS su hipotetički primjeri partnera, a prvi naredni korak prije ulice je probni rad u holu Fakulteta."
+        }
+      ];
+
+      const faqList = document.getElementById("faq-list");
+      faqList.innerHTML = FAQS.map((item, idx) => `
+        <article class="faq-item ${idx === 0 ? "open" : ""}">
+          <button class="faq-q" type="button" aria-expanded="${idx === 0 ? "true" : "false"}">
+            <span>${item.q}</span>
+            <span class="faq-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a">${item.a}</div>
+        </article>
+      `).join("");
+
+      faqList.querySelectorAll(".faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      });
+
+      /* === INIT === */
+      renderSim();
+    })();
+  </script>
+</body>
+</html>
